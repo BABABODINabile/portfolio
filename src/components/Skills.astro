@@ -1,0 +1,139 @@
+---
+import { skillCategories, type SkillCategory } from '../data/skills';
+import { resolveTechIcon, iconStyle } from '../data/techIcons';
+import { Icon } from 'astro-icon/components';
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="section-label">{t.skills.label}</span>
+      <h2 class="section-title font-display" data-reveal-text>{t.skills.title}</h2>
+    </div>
+
+    <div class="skills-grid">
+      {
+        skillCategories.map((category, catIndex) => (
+          <div class="skill-category glass" data-reveal data-reveal-delay={catIndex * 0.1}>
+            <h3 class="category-title" style={`--accent: ${category.accent}`}>
+              {t.skills[category.key]}
+            </h3>
+            <div class="skill-items" data-reveal-group>
+              {
+                category.skills.map((skill) => {
+                  const tech = resolveTechIcon(skill.icon);
+                  return (
+                    <div class="skill-item">
+                      <span class="skill-icon" style={`--accent: ${category.accent}`} aria-hidden="true">
+                        {tech && <Icon name={`${tech.pack}:${tech.name}`} style={iconStyle(tech)} />}
+                      </span>
+                      <span class="skill-name">{skill.name}</span>
+                    </div>
+                  );
+                })
+              }
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    padding: 6rem 0;
+    background: var(--color-bg-primary);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    border-radius: 1rem;
+    padding: 1.75rem;
+  }
+
+  .category-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .category-title::before {
+    content: '';
+    width: 2rem;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .skill-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .skill-item:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--color-surface-hover);
+    box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .skill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .skill-icon :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .skill-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 640px) {
+    .skill-items {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
