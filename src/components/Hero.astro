@@ -1,0 +1,348 @@
+---
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="aurora-glows"></div>
+    <div class="mesh-wrap mesh-wrap-1"><div class="mesh-blob blob-1"></div></div>
+    <div class="mesh-wrap mesh-wrap-2"><div class="mesh-blob blob-2"></div></div>
+    <div class="mesh-wrap mesh-wrap-3"><div class="mesh-blob blob-3"></div></div>
+    <div class="grid-overlay"></div>
+    <div class="horizon-grid"></div>
+    <div class="noise"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="greeting">{t.hero.greeting}</p>
+
+    <h1 class="title font-display">
+      <span class="name" data-hero-name>{t.hero.name}</span>
+    </h1>
+
+    <div class="role-line">
+      <span class="role">{t.hero.role}</span>
+      <span class="role-highlight text-gradient">{t.hero.roleHighlight}</span>
+    </div>
+
+    <p class="tagline">
+      {t.hero.tagline}
+    </p>
+
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary" data-magnetic>{t.hero.cta_projects}</a>
+      <a href="#contact" class="btn btn-ghost">{t.hero.cta_contact}</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="scroll-label">{t.hero.scroll}</span>
+    <span class="scroll-line"></span>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const name = document.querySelector('[data-hero-name]');
+  const roles = document.querySelectorAll('.role-line .role, .role-line .role-highlight');
+
+  if (reduced) {
+    [name, ...roles].forEach((el) => {
+      if (el) (el as HTMLElement).style.opacity = '1';
+    });
+  } else {
+    gsap.fromTo(
+      '[data-hero-name]',
+      { opacity: 0, yPercent: 30, filter: 'blur(12px)' },
+      {
+        opacity: 1,
+        yPercent: 0,
+        filter: 'blur(0px)',
+        duration: 1.4,
+        delay: 0.2,
+        ease: 'power3.out',
+      }
+    );
+
+    gsap.fromTo(
+      '.role-line .role, .role-line .role-highlight',
+      { opacity: 0, x: -30 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.9,
+        stagger: 0.15,
+        delay: 0.9,
+        ease: 'power2.out',
+      }
+    );
+  }
+
+  const wraps = Array.from(document.querySelectorAll<HTMLElement>('.mesh-wrap'));
+  if (!reduced && wraps.length > 0 && window.matchMedia('(pointer: fine)').matches) {
+    const hero = document.querySelector('.hero');
+    const depth = [0.06, 0.1, 0.14];
+    const xTo = wraps.map((w, i) => gsap.quickTo(w, 'x', { duration: 0.9, ease: 'power3.out' }));
+    const yTo = wraps.map((w, i) => gsap.quickTo(w, 'y', { duration: 0.9, ease: 'power3.out' }));
+
+    hero?.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      xTo.forEach((move, i) => move(nx * depth[i] * 520));
+      yTo.forEach((move, i) => move(ny * depth[i] * 360));
+    });
+
+    hero?.addEventListener('pointerleave', () => {
+      xTo.forEach((move) => move(0));
+      yTo.forEach((move) => move(0));
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--header-height) + 3rem) 1.5rem 6rem;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 56rem;
+  }
+
+  .greeting {
+    font-size: 1rem;
+    color: var(--color-accent);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .js [data-hero-name] {
+    opacity: 0;
+  }
+
+  .js .role-line .role,
+  .js .role-line .role-highlight {
+    opacity: 0;
+  }
+
+  .role-line {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    font-weight: 600;
+    margin-bottom: 1.75rem;
+  }
+
+  .role {
+    color: var(--color-text-secondary);
+  }
+
+  .role-highlight {
+    font-weight: 700;
+  }
+
+  .tagline {
+    color: var(--color-text-secondary);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.7;
+    max-width: 32rem;
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 720px;
+    perspective-origin: 50% 100%;
+    pointer-events: none;
+  }
+
+  .aurora-glows {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(36% 34% at 24% 26%, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent 70%),
+      radial-gradient(28% 26% at 78% 20%, color-mix(in srgb, var(--color-accent-tertiary) 9%, transparent), transparent 70%),
+      radial-gradient(42% 40% at 56% 86%, color-mix(in srgb, var(--color-accent-secondary) 11%, transparent), transparent 70%);
+    filter: blur(46px);
+    animation: breathe 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes breathe {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+
+  .mesh-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .mesh-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  .blob-1 {
+    width: 560px;
+    height: 560px;
+    top: -16%;
+    left: -10%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-dark) 70%, transparent), transparent 68%);
+    animation: mesh 13s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 460px;
+    height: 460px;
+    top: 18%;
+    right: -12%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-secondary-dark) 64%, transparent), transparent 68%);
+    animation: mesh 17s ease-in-out infinite reverse;
+  }
+
+  .blob-3 {
+    width: 520px;
+    height: 520px;
+    bottom: -20%;
+    left: 22%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent-tertiary-dark) 68%, transparent), transparent 68%);
+    animation: mesh 21s ease-in-out infinite;
+  }
+
+  @keyframes mesh {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(84px, -58px, 0) scale(1.2); }
+    66% { transform: translate3d(-58px, 50px, 0) scale(0.88); }
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 55% 48% at 50% 46%, black, transparent 78%);
+  }
+
+  .horizon-grid {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: 0;
+    height: 44%;
+    transform: rotateX(60deg);
+    transform-origin: 50% 100%;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-accent) 20%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 20%, transparent) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to top, black 8%, transparent 92%);
+    opacity: 0.8;
+  }
+
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.5'/></svg>");
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(130% 100% at 50% 38%, transparent 55%, color-mix(in srgb, var(--color-bg-primary) 60%, transparent) 100%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7.5rem;
+    background: linear-gradient(to bottom, transparent, var(--color-bg-primary));
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 1;
+  }
+
+  .scroll-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--color-accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-glows,
+    .mesh-blob { animation: none; }
+    .scroll-line { animation: none; }
+  }
+</style>
