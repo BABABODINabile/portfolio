@@ -1,0 +1,28 @@
+---
+import { getI18n, type Lang } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Skills from './Skills.astro';
+import Architecture from './Architecture.astro';
+import Projects from './Projects.astro';
+import Timeline from './Timeline.astro';
+import Contact from './Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getI18n(lang);
+---
+
+<Layout lang={lang} t={t} title={t.meta.title} description={t.meta.description}>
+  <Hero lang={lang} t={t} />
+  <About lang={lang} t={t} />
+  <Skills lang={lang} t={t} />
+  <Architecture lang={lang} t={t} />
+  <Projects lang={lang} t={t} />
+  <Timeline lang={lang} t={t} />
+  <Contact lang={lang} t={t} />
+</Layout>

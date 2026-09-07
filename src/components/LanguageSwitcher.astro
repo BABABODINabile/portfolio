@@ -1,0 +1,43 @@
+---
+import type { Dictionary, Lang } from '../i18n';
+import { locales } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+const other = locales.find((l) => l !== lang);
+---
+
+<a href={`/${other}/`} class="lang-switcher" aria-label={t.nav.aria_lang_switch}>
+  <span class={lang === 'fr' ? 'active' : ''}>FR</span>
+  <span class="separator">/</span>
+  <span class={lang === 'en' ? 'active' : ''}>EN</span>
+</a>
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  .lang-switcher:hover {
+    color: var(--color-text-primary);
+  }
+
+  .lang-switcher .active {
+    color: var(--color-accent);
+  }
+
+  .separator {
+    opacity: 0.4;
+  }
+</style>

@@ -1,23 +1,86 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang: string;
+  t: Dictionary;
+}
+
+const {
+  title = 'BABABODI Nabile',
+  description,
+  lang,
+  t,
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved || preferred;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="alternate" hreflang="fr" href={`https://nabile-bababodi.dev/fr/`} />
+    <link rel="alternate" hreflang="en" href={`https://nabile-bababodi.dev/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`https://nabile-bababodi.dev/`} />
+    <meta name="description" content={description ?? t.meta.description} />
+    <meta name="author" content="BABABODI Nabile" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ?? t.meta.title} />
+    <meta property="og:description" content={description ?? t.meta.description} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="BABABODI Nabile" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? t.meta.title} />
+    <meta name="twitter:description" content={description ?? t.meta.description} />
+    <meta name="twitter:image" content={new URL('/og-image.png', Astro.url).href} />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <title>{title ?? t.meta.title}</title>
+  </head>
+  <body>
+    <Header lang={lang} t={t} />
+    <main id="main" data-main>
+      <slot />
+    </main>
+    <Footer lang={lang} t={t} />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<script>
+  import '../scripts/lenis';
+  import '../scripts/animations';
+</script>
+
+<style is:global>
+  :root {
+    --header-height: 72px;
+  }
+
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 </style>

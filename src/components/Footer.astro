@@ -1,0 +1,137 @@
+---
+import { socials } from '../data/socials';
+import { Icon } from 'astro-icon/components';
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="brand">
+      <span class="logo">BABABODI Nabile</span>
+      <p class="tagline">{t.meta.description}</p>
+    </div>
+
+    <div class="socials">
+      {
+        socials.map((social) => (
+          <a
+            href={social.href}
+            class="social-link"
+            style={`--brand: ${social.icon.color ?? 'var(--color-text-secondary)'}`}
+            target={social.href.startsWith('http') ? '_blank' : undefined}
+            rel="noreferrer"
+            aria-label={t.contact[social.key]}
+          >
+            <Icon
+              name={`${social.icon.pack}:${social.icon.name}`}
+              aria-hidden="true"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="bottom">
+    <p>
+      © {year} BABABODI Nabile. {t.footer.rights}.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding: 3rem 0 1.5rem;
+    background: var(--color-bg-secondary);
+  }
+
+  .container {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    max-width: 24rem;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+  }
+
+  .tagline {
+    margin-top: 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.3s ease;
+  }
+
+  .social-link :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  .social-link:hover {
+    color: var(--brand);
+    border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+    background: color-mix(in srgb, var(--brand) 8%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--brand) 20%, transparent);
+  }
+
+  .social-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .bottom {
+    max-width: 72rem;
+    margin: 2rem auto 0;
+    padding: 1rem 1.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bottom p {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+  }
+</style>
