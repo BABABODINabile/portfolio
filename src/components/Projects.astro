@@ -1,0 +1,96 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+
+const filters = [
+  { key: 'all', label: t.projects.all },
+  { key: 'fullstack', label: t.projects.fullstack },
+  { key: 'api', label: t.projects.api },
+  { key: 'auth', label: t.projects.auth ?? 'Auth' },
+  { key: 'frontend', label: t.projects.frontend ?? 'Frontend' },
+  { key: 'spa', label: t.projects.spa ?? 'SPA' },
+];
+---
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="section-label">{t.projects.label}</span>
+      <h2 class="section-title font-display" data-reveal-text>{t.projects.title}</h2>
+      <p class="section-sub">{t.projects.subtitle}</p>
+    </div>
+
+    <div class="filters" data-reveal data-reveal-delay="0.1">
+      {
+        filters.map((filter) => (
+          <button class={`filter-btn ${filter.key === 'all' ? 'is-active' : ''}`} data-filter={filter.key}>
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="projects-grid" data-reveal-group>
+      {
+        projects.map((project) => (
+          <ProjectCard project={project} lang={lang} t={t} />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding: 6rem 0;
+    background: var(--color-bg-secondary);
+  }
+
+  .projects .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text-primary);
+  }
+
+  .filter-btn.is-active {
+    background: var(--color-accent-dark);
+    border-color: transparent;
+    color: white;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

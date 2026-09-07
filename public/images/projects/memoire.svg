@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12131c" />
+      <stop offset="100%" stop-color="#181a24" />
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#de9375" />
+      <stop offset="100%" stop-color="#a84e2c" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)" />
+  <rect x="40" y="40" width="560" height="320" rx="16" fill="none" stroke="#3a3d4a" stroke-width="2" stroke-dasharray="8 4" />
+  <rect x="80" y="90" width="90" height="120" rx="8" fill="url(#acc)" opacity="0.9" />
+  <rect x="200" y="120" width="90" height="90" rx="8" fill="#23262f" stroke="#c86b49" stroke-width="2" />
+  <rect x="320" y="90" width="90" height="120" rx="8" fill="none" stroke="#3a3d4a" stroke-width="2" />
+  <text x="80" y="260" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">Mémoire</text>
+  <text x="180" y="260" font-family="sans-serif" font-size="26" font-weight="700" fill="#c86b49">de travail</text>
+  <circle cx="560" cy="80" r="20" fill="none" stroke="#c86b49" stroke-width="2.5" stroke-dasharray="12 6" />
+  <path d="M80 300h480" stroke="#3a3d4a" stroke-width="2" stroke-dasharray="8 4" />
+  <rect x="480" y="260" width="20" height="20" fill="#de9375" transform="rotate(8 490 270)" />
+</svg>
