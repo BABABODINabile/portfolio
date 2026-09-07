@@ -1,0 +1,300 @@
+---
+import { resolveTechIcon, iconStyle } from '../data/techIcons';
+import { Icon } from 'astro-icon/components';
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+
+interface ArchNode {
+  key: string;
+  label: string;
+  accent: string;
+  extraClass?: string;
+}
+
+const frontendNodes: ArchNode[] = [
+  { key: 'react', label: 'React', accent: '#de9375' },
+  { key: 'typescript', label: 'TypeScript', accent: '#de9375' },
+  { key: 'tailwind', label: 'Tailwind', accent: '#de9375' },
+  { key: 'spa', label: 'SPA', accent: '#de9375' },
+];
+
+const backendNodes: ArchNode[] = [
+  { key: 'laravel', label: 'Laravel', accent: '#c86b49' },
+  { key: 'nestjs', label: 'NestJS', accent: '#c86b49' },
+  { key: 'rest', label: 'REST', accent: '#c86b49' },
+  { key: 'sanctum', label: 'JWT / Sanctum', accent: '#c86b49' },
+];
+
+const dataNodes: ArchNode[] = [
+  { key: 'mysql', label: 'MySQL', accent: '#a84e2c', extraClass: 'db' },
+  { key: 'postgresql', label: 'PostgreSQL', accent: '#a84e2c', extraClass: 'db' },
+];
+
+const infraNodes: ArchNode[] = [
+  { key: 'cloud', label: 'Cloud / R2', accent: '#8a3d22' },
+  { key: 'gitci', label: 'Git · CI', accent: '#8a3d22' },
+];
+
+interface Layer {
+  className: string;
+  label: string;
+  accent: string;
+  icon: string;
+  fan: string;
+  nodes: ArchNode[];
+}
+
+const layers: Layer[] = [
+  { className: 'frontend', label: t.architecture.frontend, accent: '#de9375', icon: 'layout-panel-left', fan: '-8deg', nodes: frontendNodes },
+  { className: 'backend', label: t.architecture.backend_api, accent: '#c86b49', icon: 'route', fan: '-5deg', nodes: backendNodes },
+  { className: 'data', label: t.architecture.data, accent: '#a84e2c', icon: 'database', fan: '2deg', nodes: dataNodes },
+  { className: 'infra', label: t.architecture.infra, accent: '#8a3d22', icon: 'git-branch', fan: '8deg', nodes: infraNodes },
+];
+---
+
+<section class="architecture mesh-bg" id="architecture">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="section-label">{t.architecture.label}</span>
+      <h2 class="section-title font-display" data-reveal-text>{t.architecture.title}</h2>
+      <p class="section-sub">{t.architecture.subtitle}</p>
+    </div>
+
+    <div class="arch-diagram" data-reveal data-reveal-delay="0.15">
+      <div class="card-deck">
+        {
+          layers.map((layer) => {
+            const details = layer.nodes.map((n) => n.label).join(' · ');
+            return (
+              <div class={`layer ${layer.className}`} style={`--deck-accent:${layer.accent}; --fan:${layer.fan};`}>
+                <div class="layer-head">{layer.label}</div>
+                <div class="nodes">
+                  {layer.nodes.map((n) => {
+                    const tech = resolveTechIcon(n.key);
+                    return (
+                      <span class={`node ${n.extraClass ?? ''}`.trim()} style={`--c:${n.accent}`}>
+                        {tech && <Icon name={`${tech.pack}:${tech.name}`} style={iconStyle(tech)} aria-hidden="true" />}
+                        {n.label}
+                      </span>
+                    );
+                  })}
+                </div>
+                <div class="layer-meta">
+                  <Icon name={`lucide:${layer.icon}`} aria-hidden="true" />
+                  <span>{details}</span>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.set('.card-deck', { opacity: 1, y: 0, scale: 1 });
+  } else {
+    gsap.fromTo('.card-deck', { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '.arch-diagram', start: 'top 75%' } });
+  }
+</script>
+
+<style>
+  .architecture {
+    padding: 6rem 0;
+    background: var(--color-bg-secondary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .architecture .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .arch-diagram {
+    max-width: 52rem;
+    margin: 0 auto;
+    perspective: 1400px;
+  }
+
+  .card-deck {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .layer {
+    position: relative;
+    width: 14rem;
+    flex: 0 0 auto;
+    margin: 0 -1.25rem;
+    border-radius: 1rem;
+    padding: 0 1rem 1.1rem;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--deck-accent) 24%, transparent) 0%, color-mix(in srgb, var(--deck-accent) 7%, transparent) 55%, transparent 100%),
+      var(--color-bg-glass);
+    border: 1px solid var(--color-border-hover);
+    backdrop-filter: blur(8px);
+    box-shadow: -10px 14px 28px var(--color-card-shadow);
+    transform-origin: 50% 100%;
+    transform: rotate(var(--fan, 0deg));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  }
+
+  .layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--deck-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--deck-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, transparent 25%, black 100%);
+    pointer-events: none;
+  }
+
+  .layer.frontend {
+    --fan: -8deg;
+    z-index: 1;
+  }
+
+  .layer.backend {
+    --fan: -5deg;
+    z-index: 2;
+  }
+
+  .layer.data {
+    --fan: 2deg;
+    z-index: 3;
+  }
+
+  .layer.infra {
+    --fan: 8deg;
+    z-index: 4;
+  }
+
+  .layer:hover {
+    transform: rotate(0deg) translateY(-0.75rem) scale(1.05);
+    z-index: 10;
+    border-color: color-mix(in srgb, var(--deck-accent) 55%, transparent);
+    box-shadow:
+      -14px 18px 36px var(--color-card-shadow),
+      0 20px 50px color-mix(in srgb, var(--deck-accent) 30%, transparent);
+  }
+
+  .layer-head {
+    position: relative;
+    z-index: 1;
+    margin: 0 -1rem 1rem;
+    padding: 0.8rem 0.75rem;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, rgba(12, 13, 18, 0.72), rgba(12, 13, 18, 0.38));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  .nodes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .node :global(svg) {
+    width: 0.9375rem;
+    height: 0.9375rem;
+    flex-shrink: 0;
+  }
+
+  .node:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+
+  .node.db {
+    font-family: var(--font-mono, monospace);
+  }
+
+  .layer-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .layer-meta :global(svg) {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    color: var(--deck-accent);
+  }
+
+  @media (max-width: 900px) {
+    .card-deck {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 0;
+    }
+
+    .layer {
+      width: auto;
+      max-width: none;
+      margin: 0;
+      transform: none;
+      box-shadow: 0 10px 30px var(--color-card-shadow);
+    }
+
+    .layer:hover {
+      transform: translateY(-0.35rem);
+    }
+  }
+</style>
