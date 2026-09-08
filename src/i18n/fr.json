@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "BABABODI Nabile — Développeur Full-Stack",
+    "description": "Portfolio de BABABODI Nabile, développeur full-stack basé à Cotonou, Bénin. Laravel, NestJS, React, TypeScript."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "skills": "Compétences",
+    "architecture": "Architecture",
+    "projects": "Projets",
+    "timeline": "Parcours",
+    "contact": "Contact",
+    "aria_main": "Navigation principale",
+    "aria_mobile": "Navigation mobile",
+    "aria_menu": "Menu",
+    "theme_toggle": "Changer de thème",
+    "aria_lang_switch": "Changer de langue"
+  },
+  "hero": {
+    "greeting": "Salut, je suis",
+    "name": "BABABODI Nabile",
+    "role": "Développeur",
+    "roleHighlight": "Full-Stack",
+    "tagline": "Je conçois et développe des applications web modernes, du backend robuste aux interfaces élégantes.",
+    "cta_projects": "Voir mes projets",
+    "cta_contact": "Me contacter",
+    "scroll": "Défiler"
+  },
+  "about": {
+    "label": "À propos",
+    "title": "Qui suis-je ?",
+    "body": "Développeur full-stack basé à Cotonou, Bénin. Passionné par la création d'applications web complètes : API REST sécurisées, bases de données relationnelles, interfaces réactives et animations de pointe.",
+    "body2": "J'aime transformer des problèmes complexes en solutions élégantes, en travaillant aussi bien le backend (Laravel, NestJS) que le frontend (React, Tailwind CSS).",
+    "location": "Cotonou, Bénin",
+    "download_cv": "Télécharger le CV",
+    "get_in_touch": "Entrer en contact"
+  },
+  "skills": {
+    "label": "Compétences",
+    "title": "Ma stack technique",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Outils & Infra"
+  },
+  "architecture": {
+    "label": "Architecture",
+    "title": "Comment je pense la technique",
+    "subtitle": "Une vision full-stack, du client à la base de données.",
+    "frontend": "Frontend",
+    "backend_api": "Backend · API",
+    "data": "Données",
+    "infra": "Infra"
+  },
+  "projects": {
+    "label": "Projets",
+    "title": "Mes réalisations",
+    "subtitle": "Des projets full-stack complets, de la conception à la production.",
+    "all": "Tous",
+    "fullstack": "Full-stack",
+    "api": "API",
+    "frontend": "Frontend",
+    "auth": "Auth",
+    "spa": "SPA",
+    "view_code": "Voir le code",
+    "view_demo": "Voir",
+    "source": "Code source",
+    "demo": "Voir"
+  },
+  "timeline": {
+    "label": "Parcours",
+    "title": "Mon parcours",
+    "experience": "Expérience",
+    "education": "Formation"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Travaillons ensemble",
+    "subtitle": "Un projet en tête ? Discutons-en.",
+    "name": "Votre nom",
+    "email": "Votre email",
+    "message": "Votre message",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "sent": "Message envoyé !",
+    "mail": "Email",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "footer": {
+    "rights": "Tous droits réservés",
+    "made_with": "Conçu et développé avec",
+    "by": "par"
+  }
+}

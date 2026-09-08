@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "BABABODI Nabile — Full-Stack Developer",
+    "description": "Portfolio of BABABODI Nabile, full-stack developer based in Cotonou, Benin. Laravel, NestJS, React, TypeScript."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "architecture": "Architecture",
+    "projects": "Projects",
+    "timeline": "Career",
+    "contact": "Contact",
+    "aria_main": "Main navigation",
+    "aria_mobile": "Mobile navigation",
+    "aria_menu": "Menu",
+    "theme_toggle": "Toggle theme",
+    "aria_lang_switch": "Switch language"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "BABABODI Nabile",
+    "role": "Full-Stack",
+    "roleHighlight": "Developer",
+    "tagline": "I design and build modern web applications, from robust backends to elegant interfaces.",
+    "cta_projects": "View my projects",
+    "cta_contact": "Get in touch",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "label": "About",
+    "title": "Who am I?",
+    "body": "Full-stack developer based in Cotonou, Benin. Passionate about building complete web applications: secure REST APIs, relational databases, reactive interfaces and cutting-edge animations.",
+    "body2": "I love turning complex problems into elegant solutions, working on both backend (Laravel, NestJS) and frontend (React, Tailwind CSS).",
+    "location": "Cotonou, Benin",
+    "download_cv": "Download CV",
+    "get_in_touch": "Get in touch"
+  },
+  "skills": {
+    "label": "Skills",
+    "title": "My tech stack",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "tools": "Tools & Infra"
+  },
+  "architecture": {
+    "label": "Architecture",
+    "title": "How I think about technology",
+    "subtitle": "A full-stack vision, from client to database.",
+    "frontend": "Frontend",
+    "backend_api": "Backend · API",
+    "data": "Data",
+    "infra": "Infra"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "My work",
+    "subtitle": "Complete full-stack projects, from design to production.",
+    "all": "All",
+    "fullstack": "Full-stack",
+    "api": "API",
+    "frontend": "Frontend",
+    "auth": "Auth",
+    "spa": "SPA",
+    "view_code": "View code",
+    "view_demo": "View",
+    "source": "View source",
+    "demo": "View"
+  },
+  "timeline": {
+    "label": "Career",
+    "title": "My journey",
+    "experience": "Experience",
+    "education": "Education"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let's work together",
+    "subtitle": "Have a project in mind? Let's talk.",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Your message",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Message sent!",
+    "mail": "Email",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "made_with": "Designed and built with",
+    "by": "by"
+  }
+}
