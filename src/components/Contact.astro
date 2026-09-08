@@ -1,0 +1,258 @@
+---
+import { socials } from '../data/socials';
+import { iconStyle } from '../data/techIcons';
+import { Icon } from 'astro-icon/components';
+import type { Dictionary, Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dictionary;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="section-label">{t.contact.label}</span>
+      <h2 class="section-title font-display" data-reveal-text>{t.contact.title}</h2>
+      <p class="section-sub">{t.contact.subtitle}</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info" data-reveal>
+        {
+          socials.map((social) => (
+            <a
+              href={social.href}
+              class="contact-card glass"
+              data-magnetic
+              target={social.href.startsWith('http') ? '_blank' : undefined}
+              rel="noreferrer"
+            >
+              <span class="contact-icon" aria-hidden="true">
+                <Icon
+                  name={`${social.icon.pack}:${social.icon.name}`}
+                  style={iconStyle(social.icon)}
+                />
+              </span>
+              <div>
+                <span class="contact-label">{t.contact[social.key]}</span>
+                <span class="contact-value">{social.value}</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <form class="contact-form glass" data-reveal data-reveal-delay="0.15" data-contact-form>
+        <div class="field">
+          <label for="name">{t.contact.name}</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">{t.contact.email}</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="field">
+          <label for="message">{t.contact.message}</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <input type="hidden" name="access_key" value="d46581b3-ea93-4a6c-a513-f27c1911ee8a" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+        <button type="submit" class="btn-submit" data-magnetic data-contact-submit
+          data-send={t.contact.send}
+          data-sending={t.contact.sending}
+          data-sent={t.contact.sent}>
+          <span data-submit-label>{t.contact.send}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('[data-contact-submit]');
+    const label = form.querySelector<HTMLElement>('[data-submit-label]');
+    if (!button || !label) return;
+
+    const sendText = button.dataset.send ?? 'Send';
+    const sendingText = button.dataset.sending ?? 'Sending...';
+    const sentText = button.dataset.sent ?? 'Sent!';
+
+    label.textContent = sendingText;
+    button.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        label.textContent = sentText;
+        button.classList.add('sent');
+        form.reset();
+      } else {
+        label.textContent = sendText;
+      }
+    } catch {
+      label.textContent = sendText;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .contact {
+    padding: 6rem 0;
+    background: var(--color-bg-secondary);
+  }
+
+  .contact .section-sub {
+    max-width: none;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .contact-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: rgba(200, 107, 73, 0.1);
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .contact-icon :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .contact-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-value {
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .contact-form {
+    border-radius: 1rem;
+    padding: 2rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 107, 73, 0.15);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  .btn-submit {
+    justify-self: start;
+    padding: 0.85rem 2.5rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--color-accent-dark);
+    color: white;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+    box-shadow: 0 8px 32px var(--color-accent-glow);
+  }
+
+  .btn-submit:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 8px 48px var(--color-accent-glow);
+  }
+
+  .btn-submit.sent {
+    background: linear-gradient(120deg, #22c55e, #16a34a);
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
