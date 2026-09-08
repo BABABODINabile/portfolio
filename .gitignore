@@ -27,4 +27,4 @@ pnpm-debug.log*
 .kilo/
 
 # stray source asset
-football-manager.png
+/football-manager.png
